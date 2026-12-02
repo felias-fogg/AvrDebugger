@@ -53,6 +53,9 @@ nona4809.upload.maximum_data_size=6144
 nona4809.upload.speed=115200
 nona4809.upload.use_1200bps_touch=true
 nona4809.upload.extra_params=-P{serial.port}
+# arduino:megaavr's upload patterns end in {upload.extra_files}, which only uno2018 defines;
+# arduino-cli would pass the placeholder on literally (avrdude 8.3 happens to ignore it)
+nona4809.upload.extra_files=
 nona4809.build.mcu=atmega4809
 nona4809.build.f_cpu=16000000L
 nona4809.build.board=AVR_NANO_EVERY

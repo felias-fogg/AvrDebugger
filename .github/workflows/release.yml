@@ -97,6 +97,29 @@ jobs:
           arduino-cli core install arduino:megaavr
           arduino-cli core list
 
+      - name: Try avrdude with every programmer and upload pattern
+        if: runner.os == 'Linux'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The index names the newest avrdudes/avrdude release (update_index.py
+          # --avrdude latest), so that is the one to try. No hardware involved:
+          # every programmer is called with -n and a port that matches nothing;
+          # see the script. The upload patterns are arduino:avr's and
+          # arduino:megaavr's, hence --inherit; their programmers are not checked.
+          TAG=$(gh release view -R avrdudes/avrdude --json tagName -q .tagName)
+          gh release download "$TAG" -R avrdudes/avrdude \
+             -p "avrdude_${TAG}_Linux_64bit.tar.gz" -D "$RUNNER_TEMP"
+          tar xzf "$RUNNER_TEMP/avrdude_${TAG}_Linux_64bit.tar.gz" -C "$RUNNER_TEMP"
+          ARDUINO="$HOME/.arduino15/packages/arduino/hardware"
+          status=0
+          for PLATFORM in avr megaavr; do
+            python AvrDebugger/extras/check_avrdude.py --root AvrDebugger/$PLATFORM \
+                   --avrdude "$RUNNER_TEMP/avrdude_Linux_64bit" \
+                   --inherit "$(ls -d "$ARDUINO/$PLATFORM"/* | sort -V | tail -1)" || status=1
+          done
+          exit $status
+
       - name: Compile
         run: |
           # The compile recipes are inherited, so compile_all.py does not see
