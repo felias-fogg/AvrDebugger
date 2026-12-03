@@ -165,12 +165,19 @@ jobs:
     # Built once here; the tests below and the release use this very archive.
     name: Build the fallback kit
     runs-on: ubuntu-latest
+    # The step below takes a minute and a half. On 2026-12-03 apt-get waited
+    # silently for more than ten minutes, twice in a row; without a limit the
+    # job would have waited for the six hours GitHub allows.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
       - name: Build the Windows stub and pack the kit
         run: |
-          sudo apt-get install -y -qq gcc-mingw-w64-x86-64 > /dev/null
+          # With fresh package lists, a lock timeout, and the output visible: a
+          # hang should say where it hangs.
+          sudo apt-get update
+          sudo apt-get install -y -o DPkg::Lock::Timeout=120 gcc-mingw-w64-x86-64
           KIT=kit/debugger/fallback/bin
           mkdir -p "$KIT"
           x86_64-w64-mingw32-gcc -std=c99 -Wall -Wextra -Werror -Os -s \
