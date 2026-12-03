@@ -199,6 +199,80 @@
               "version": "2.0.0"
             }
           ]
+        },
+        {
+          "name": "AvrDebugger",
+          "architecture": "avr",
+          "version": "0.2.2-rc1",
+          "category": "Contributed",
+          "url": "https://github.com/felias-fogg/AvrDebugger/releases/download/v0.2.2-rc1/AvrDebugger-0.2.2-rc1.tar.bz2",
+          "archiveFileName": "AvrDebugger-0.2.2-rc1.tar.bz2",
+          "checksum": "SHA-256:040325319ab33b4fb84cd3ba581f9646fcc77f3a1b35587f82b979fcee4fff09",
+          "size": "21915",
+          "boards": [
+            {
+              "name": "Arduino Leonardo (debug)"
+            },
+            {
+              "name": "Arduino Mega or Mega 2560 (debug)"
+            },
+            {
+              "name": "Arduino Nano (debug)"
+            },
+            {
+              "name": "Arduino Pro or Pro Mini (debug)"
+            },
+            {
+              "name": "Arduino UNO (debug)"
+            }
+          ],
+          "toolsDependencies": [
+            {
+              "packager": "AvrDebugger",
+              "name": "avrdude",
+              "version": "8.3"
+            },
+            {
+              "packager": "AvrDebugger",
+              "name": "avr-debugger",
+              "version": "2.2.0"
+            }
+          ]
+        },
+        {
+          "name": "megaAvrDebugger",
+          "architecture": "megaavr",
+          "version": "0.2.2-rc1",
+          "category": "Contributed",
+          "url": "https://github.com/felias-fogg/AvrDebugger/releases/download/v0.2.2-rc1/megaAvrDebugger-0.2.2-rc1.tar.bz2",
+          "archiveFileName": "megaAvrDebugger-0.2.2-rc1.tar.bz2",
+          "checksum": "SHA-256:80673dc6c82b84c2fb385f19e8c748f2d72cc07ce4d877cb3e35c78d656b42e9",
+          "size": "16895",
+          "boards": [
+            {
+              "name": "Arduino Nano Every (debug)"
+            },
+            {
+              "name": "Arduino Uno WiFi Rev2 (debug)"
+            }
+          ],
+          "toolsDependencies": [
+            {
+              "packager": "arduino",
+              "name": "avr-gcc",
+              "version": "7.3.0-atmel3.6.1-arduino7"
+            },
+            {
+              "packager": "AvrDebugger",
+              "name": "avrdude",
+              "version": "8.3"
+            },
+            {
+              "packager": "AvrDebugger",
+              "name": "avr-debugger",
+              "version": "2.2.0"
+            }
+          ]
         }
       ],
       "tools": [
@@ -309,6 +383,68 @@
               "host": "i686-mingw32",
               "archiveFileName": "avrdude_v8.3_Windows_32bit.tar.gz",
               "url": "https://github.com/avrdudes/avrdude/releases/download/v8.3/avrdude_v8.3_Windows_32bit.tar.gz"
+            }
+          ]
+        },
+        {
+          "name": "avr-debugger",
+          "version": "2.2.0",
+          "systems": [
+            {
+              "size": "27792800",
+              "checksum": "SHA-256:e4ae2071169a102a7da3b6354bd9186678b89444a261fdb700c878397a35894f",
+              "host": "aarch64-linux-gnu",
+              "archiveFileName": "avr-debugger-2.2.0-aarch64-linux-gnu.tar.gz",
+              "url": "https://github.com/felias-fogg/PyAvrOCD/releases/download/v2.2.0-rc1/avr-debugger-2.2.0-aarch64-linux-gnu.tar.gz"
+            },
+            {
+              "size": "22618320",
+              "checksum": "SHA-256:613b0490614dd32e9b6fbe8ae00b0e518f2f8bd8bd4884a15f7608077faa3d95",
+              "host": "arm-linux-gnueabihf",
+              "archiveFileName": "avr-debugger-2.2.0-arm-linux-gnueabihf.tar.gz",
+              "url": "https://github.com/felias-fogg/PyAvrOCD/releases/download/v2.2.0-rc1/avr-debugger-2.2.0-arm-linux-gnueabihf.tar.gz"
+            },
+            {
+              "size": "33479714",
+              "checksum": "SHA-256:4d952b6b2bfe4ff6e18edd2bb60cd8d56ed4c578c780c4457742825a64a47522",
+              "host": "arm64-apple-darwin",
+              "archiveFileName": "avr-debugger-2.2.0-arm64-apple-darwin.tar.gz",
+              "url": "https://github.com/felias-fogg/PyAvrOCD/releases/download/v2.2.0-rc1/avr-debugger-2.2.0-arm64-apple-darwin.tar.gz"
+            },
+            {
+              "size": "26742900",
+              "checksum": "SHA-256:bb4525ce59fd1f9302569d16977d87a2cf7aa13dfefd355e39cb102ef08cfa9b",
+              "host": "i686-linux-gnu",
+              "archiveFileName": "avr-debugger-2.2.0-i686-linux-gnu.tar.gz",
+              "url": "https://github.com/felias-fogg/PyAvrOCD/releases/download/v2.2.0-rc1/avr-debugger-2.2.0-i686-linux-gnu.tar.gz"
+            },
+            {
+              "size": "25985836",
+              "checksum": "SHA-256:474ae9d10af8e7f9518fcabd0d26f0e1c525b7187bd7e9248d8b64eec3922445",
+              "host": "i686-mingw32",
+              "archiveFileName": "avr-debugger-2.2.0-i686-mingw32.tar.gz",
+              "url": "https://github.com/felias-fogg/PyAvrOCD/releases/download/v2.2.0-rc1/avr-debugger-2.2.0-i686-mingw32.tar.gz"
+            },
+            {
+              "size": "34740213",
+              "checksum": "SHA-256:13515f8566dbe3eb5a8ddae549d9fcad447dd6d65d87ce366bb99c807138a931",
+              "host": "x86_64-apple-darwin",
+              "archiveFileName": "avr-debugger-2.2.0-x86_64-apple-darwin.tar.gz",
+              "url": "https://github.com/felias-fogg/PyAvrOCD/releases/download/v2.2.0-rc1/avr-debugger-2.2.0-x86_64-apple-darwin.tar.gz"
+            },
+            {
+              "size": "27189336",
+              "checksum": "SHA-256:1e0583a811a839320d6f2cbf8656c7490db417e31f8ffc3e8e6ab35db91232ac",
+              "host": "x86_64-linux-gnu",
+              "archiveFileName": "avr-debugger-2.2.0-x86_64-linux-gnu.tar.gz",
+              "url": "https://github.com/felias-fogg/PyAvrOCD/releases/download/v2.2.0-rc1/avr-debugger-2.2.0-x86_64-linux-gnu.tar.gz"
+            },
+            {
+              "size": "27986661",
+              "checksum": "SHA-256:f3916f0212c33679f3816a2f68ba8b402e22d7d1060e72ee96948801d006e96f",
+              "host": "x86_64-mingw32",
+              "archiveFileName": "avr-debugger-2.2.0-x86_64-mingw32.tar.gz",
+              "url": "https://github.com/felias-fogg/PyAvrOCD/releases/download/v2.2.0-rc1/avr-debugger-2.2.0-x86_64-mingw32.tar.gz"
             }
           ]
         }
