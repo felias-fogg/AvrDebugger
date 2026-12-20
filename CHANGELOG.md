@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.3
+- New PyAvrOCD version: 2.3.0
+
 ## 0.2.2
 	- New PyAvrOCD version: 2.2.0
 
