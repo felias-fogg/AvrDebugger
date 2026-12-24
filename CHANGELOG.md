@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.4
+- New PyAvrOCD version: 2.4.0 (SerialUPDI adapters as debug probes)
+
 ## 0.2.3
 - New PyAvrOCD version: 2.3.0
 
